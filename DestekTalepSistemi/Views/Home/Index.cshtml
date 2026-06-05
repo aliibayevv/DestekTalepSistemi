@@ -1,0 +1,55 @@
+@{
+    ViewData["Title"] = "Ana Sayfa";
+}
+
+<div class="p-5 mb-4 bg-light rounded-3 border">
+    <div class="text-center">
+        <h1 class="display-5 fw-bold">Teknik Destek / Ticket Sistemi</h1>
+        <p class="lead col-md-8 mx-auto">
+            Müşteriler destek talebi oluşturur ve takip eder; destek ekibi talepleri üstlenir,
+            cevaplar ve durumlarını günceller.
+        </p>
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            <a class="btn btn-primary btn-lg" asp-controller="Tickets" asp-action="Index">Taleplere Git</a>
+        }
+        else
+        {
+            <a class="btn btn-primary btn-lg" asp-controller="Account" asp-action="Login">Giriş Yap</a>
+            <a class="btn btn-outline-secondary btn-lg" asp-controller="Account" asp-action="Register">Kayıt Ol</a>
+        }
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">👤 Müşteri</h5>
+                <ul class="mb-0">
+                    <li>Yeni destek talebi oluşturur</li>
+                    <li>Talebin durumunu izler (Açık / Çözüldü / Kapandı)</li>
+                    <li>Destek ekibiyle mesajlaşır</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">🛠️ Destek Ekibi</h5>
+                <ul class="mb-0">
+                    <li>Tüm talepleri görür ve filtreler</li>
+                    <li>Talepleri üstlenir ve cevap yazar</li>
+                    <li>Talep durumunu günceller</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="alert alert-info mt-4">
+    <strong>Demo hesaplar:</strong>
+    Destek &rarr; <code>destek@firma.com</code> / <code>Destek123</code> &nbsp;|&nbsp;
+    Müşteri &rarr; <code>musteri@firma.com</code> / <code>Musteri123</code>
+</div>

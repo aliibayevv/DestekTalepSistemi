@@ -1,0 +1,12 @@
+## .NET build output
+bin/
+obj/
+
+## SQLite database (calistirinca otomatik olusur)
+*.db
+*.db-shm
+*.db-wal
+
+## Visual Studio
+.vs/
+*.user

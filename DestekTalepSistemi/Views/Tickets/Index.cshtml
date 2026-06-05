@@ -1,0 +1,70 @@
+@model TicketListViewModel
+@{
+    ViewData["Title"] = "Talepler";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h3 class="mb-0">@(Model.IsSupport ? "Tüm Destek Talepleri" : "Taleplerim")</h3>
+    @if (!Model.IsSupport)
+    {
+        <a class="btn btn-primary" asp-action="Create">+ Yeni Talep</a>
+    }
+</div>
+
+@* Enum + LINQ ile duruma gore filtreleme *@
+<div class="btn-group mb-3" role="group">
+    <a asp-action="Index"
+       class="btn btn-outline-dark @(Model.StatusFilter == null ? "active" : "")">Tümü</a>
+    <a asp-action="Index" asp-route-status="@TicketStatus.Acik"
+       class="btn btn-outline-danger @(Model.StatusFilter == TicketStatus.Acik ? "active" : "")">Açık</a>
+    <a asp-action="Index" asp-route-status="@TicketStatus.Cozuldu"
+       class="btn btn-outline-success @(Model.StatusFilter == TicketStatus.Cozuldu ? "active" : "")">Çözüldü</a>
+    <a asp-action="Index" asp-route-status="@TicketStatus.Kapandi"
+       class="btn btn-outline-secondary @(Model.StatusFilter == TicketStatus.Kapandi ? "active" : "")">Kapandı</a>
+</div>
+
+@if (!Model.Tickets.Any())
+{
+    <div class="alert alert-light border text-center">Gösterilecek talep bulunamadı.</div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>#</th>
+                    <th>Başlık</th>
+                    <th>Durum</th>
+                    @if (Model.IsSupport)
+                    {
+                        <th>Oluşturan</th>
+                        <th>Atanan</th>
+                    }
+                    <th>Tarih</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var t in Model.Tickets)
+                {
+                    <tr>
+                        <td>@t.Id</td>
+                        <td>@t.Title</td>
+                        <td><span class="badge @t.Status.BadgeClass()">@t.Status.TurkceAd()</span></td>
+                        @if (Model.IsSupport)
+                        {
+                            <td>@t.CreatedBy?.FullName</td>
+                            <td>@(t.AssignedTo?.FullName ?? "—")</td>
+                        }
+                        <td>@t.CreatedAt.ToString("dd.MM.yyyy HH:mm")</td>
+                        <td>
+                            <a class="btn btn-sm btn-outline-primary"
+                               asp-action="Details" asp-route-id="@t.Id">Detay</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
